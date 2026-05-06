@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect — Video Dating Platform · Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --burgundy:#6B1F38;
+  --burgundy-deep:#4A1426;
+  --gold:#C9A961;
+  --gold-soft:#E5D4A8;
+  --ivory:#FAF6F1;
+  --cream:#F2EAE0;
+  --charcoal:#2A1A1F;
+  --muted:#7A6B6F;
+  --line:#E8DDD0;
+  --green:#2a8a4a;
+  --green-soft:#d6f3df;
+  --red:#c73e5c;
+  --red-soft:#fde0e6;
+  --warn:#b8742a;
+  --warn-soft:#fef2e1;
+  --blue:#2196f3;
+  --me-bubble:#d6eaff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--ivory);color:var(--charcoal);font-family:'Inter',-apple-system,system-ui,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+a{color:inherit;text-decoration:none}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted)}
+
+/* Persona switcher */
+.persona-switcher{position:sticky;top:0;left:0;right:0;z-index:200;width:100%;background:var(--burgundy-deep);display:flex;justify-content:center;align-items:center;gap:4px;padding:6px 8px;border-bottom:1px solid rgba(201,169,97,0.25);box-shadow:0 2px 8px rgba(0,0,0,0.3)}
+.persona-switcher .demo-label{color:rgba(201,169,97,0.6);font-size:10px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;margin-right:8px}
+.persona-switcher button{padding:6px 18px;background:transparent;border:none;color:var(--gold-soft);font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;border-radius:999px;transition:all .15s}
+.persona-switcher button.active{background:var(--gold);color:var(--burgundy-deep)}
+.persona-switcher button:hover{color:#fff}
+.persona-switcher button.active:hover{color:var(--burgundy-deep)}
+
+/* Screen toggle — bulletproof */
+.screen{display:none}
+.screen.active{display:block}
+
+.container{max-width:1140px;margin:0 auto;padding:0 24px}
+
+.btn{display:inline-block;padding:14px 28px;border-radius:999px;font-size:14px;font-weight:600;letter-spacing:0.04em;cursor:pointer;transition:all .15s;border:none;font-family:inherit;text-align:center}
+.btn-primary{background:var(--burgundy);color:#fff;box-shadow:0 8px 24px rgba(107,31,56,.25)}
+.btn-primary:hover{background:var(--burgundy-deep)}
+.btn-ghost{background:rgba(255,255,255,0.7);color:var(--charcoal);border:1px solid var(--line)}
+.btn-ghost:hover{background:#fff}
+.btn-gold{background:var(--gold);color:var(--burgundy-deep);font-weight:700}
+.btn-block{display:block;width:100%}
+.btn-sm{padding:8px 14px;font-size:12px}
+.btn-danger{background:var(--red);color:#fff}
+
+/* ============ LANDING ============ */
+.welcome-hero-wrap{background:linear-gradient(135deg,#fff8ee 0%,#fdeed8 35%,#f9d9bf 70%,#f4c4a4 100%);padding:48px 0 60px;position:relative;overflow:hidden}
+.welcome-hero{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;max-width:1140px;margin:0 auto;padding:24px;align-items:center}
+.hero-eyebrow-strip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.7);padding:8px 14px;border-radius:999px;font-size:12px;font-weight:600;color:var(--charcoal);margin-bottom:20px;border:1px solid rgba(255,255,255,0.9)}
+.dot-pulse{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.hero-headline{font-family:'Inter',sans-serif;font-weight:800;font-size:54px;line-height:1.05;letter-spacing:-0.025em;color:var(--charcoal);margin-bottom:20px}
+.hero-headline strong{color:var(--burgundy);font-weight:800}
+.hero-sub{font-size:17px;line-height:1.6;color:var(--muted);margin-bottom:28px;max-width:480px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.hero-trust{font-size:13px;color:var(--muted)}
+.hero-trust .stars{color:var(--gold);margin-right:6px;font-size:14px}
+.hero-photos{position:relative;height:440px}
+.hero-photos img{position:absolute;border-radius:50%;border:6px solid #fff;object-fit:cover;object-position:center 20%;box-shadow:0 30px 60px rgba(74,20,38,0.18)}
+.hero-photos .p1{width:240px;height:240px;top:20px;left:0}
+.hero-photos .p2{width:140px;height:140px;top:0;right:30px}
+.hero-photos .p3{width:170px;height:170px;bottom:30px;right:0}
+.hero-photos .p4{width:110px;height:110px;bottom:50px;left:80px}
+.hero-language-pill{position:absolute;bottom:130px;left:60px;background:#fff;padding:12px 16px;border-radius:14px;box-shadow:0 12px 32px rgba(74,20,38,0.16);font-size:13px;z-index:5}
+.hero-language-pill .label{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.hero-language-pill .ua{color:var(--charcoal);font-weight:500}
+.hero-language-pill .en{color:var(--burgundy);font-weight:600;font-size:14px;margin-top:2px}
+
+.welcome-stats{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:32px 0}
+.stats-grid{max-width:1140px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:repeat(5,1fr);gap:24px;text-align:center}
+.stat-num{font-family:'Inter',sans-serif;font-weight:800;font-size:34px;color:var(--burgundy);line-height:1.1}
+.stat-label{font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+
+.welcome-features{background:#fff;padding:64px 0}
+.section-head{text-align:center;max-width:680px;margin:0 auto 40px;padding:0 24px}
+.section-head h2{font-family:'Inter',sans-serif;font-weight:800;font-size:38px;letter-spacing:-0.02em;line-height:1.1;color:var(--charcoal);margin-top:8px}
+.feature-grid{max-width:1140px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.feature-card{background:linear-gradient(180deg,var(--ivory) 0%,#fff 100%);border:1px solid var(--gold-soft);border-radius:18px;padding:28px 22px}
+.feature-icon{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--gold) 0%,#b8965a 100%);display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:14px}
+.feature-card h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:22px;color:var(--charcoal);margin-bottom:8px}
+.feature-card p{font-size:14px;color:var(--muted);line-height:1.5}
+
+/* ============ AUTH ============ */
+.auth-page{min-height:calc(100vh - 32px);background:linear-gradient(135deg,#fff8ee 0%,#fdeed8 100%);padding:48px 24px;display:flex;align-items:center;justify-content:center}
+.auth-card{background:#fff;border-radius:20px;padding:40px 36px;max-width:420px;width:100%;box-shadow:0 30px 80px rgba(74,20,38,0.12)}
+.auth-brand{text-align:center;margin-bottom:24px}
+.auth-brand .wordmark{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:32px;color:var(--burgundy);letter-spacing:0.02em}
+.auth-card h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:28px;color:var(--charcoal);margin-bottom:6px;text-align:center}
+.auth-card .sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:28px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px;letter-spacing:0.04em;text-transform:uppercase}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-family:inherit;background:#fff;color:var(--charcoal)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--burgundy)}
+.divider{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--muted);font-size:12px}
+.divider:before,.divider:after{content:'';flex:1;height:1px;background:var(--line)}
+.btn-google{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:14px;color:var(--charcoal)}
+.btn-google:hover{background:#fafafa}
+.auth-footer{text-align:center;margin-top:18px;font-size:13px;color:var(--muted)}
+.auth-footer a{color:var(--burgundy);font-weight:600;cursor:pointer}
+
+/* ============ ONBOARDING ============ */
+.ob-page{min-height:calc(100vh - 32px);background:var(--ivory);padding:32px 24px}
+.ob-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:36px 32px;max-width:640px;margin:0 auto}
+.ob-progress{display:flex;gap:6px;margin-bottom:28px}
+.ob-progress span{flex:1;height:5px;border-radius:99px;background:var(--line)}
+.ob-progress span.done{background:var(--burgundy)}
+.ob-card h1{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;margin-bottom:6px}
+.ob-card .sub{color:var(--muted);font-size:14px;margin-bottom:24px}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.photo-slot{aspect-ratio:3/4;background:var(--cream);border:2px dashed var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:32px;color:var(--muted);overflow:hidden;position:relative}
+.photo-slot.filled{border-style:solid;background:none}
+.photo-slot img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.id-step{background:var(--cream);border-radius:12px;padding:20px;text-align:center;margin-bottom:18px}
+.id-step .icon{font-size:46px;margin-bottom:10px}
+.id-step h3{font-weight:600;font-size:16px;margin-bottom:4px}
+.id-step p{font-size:13px;color:var(--muted)}
+
+/* ============ HOME / TOP NAV ============ */
+.user-topbar{background:#fff;border-bottom:1px solid var(--line);padding:14px 0;position:sticky;top:33px;z-index:100}
+.user-topbar-inner{max-width:1140px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:18px}
+.user-topbar .wordmark{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:24px;color:var(--burgundy);letter-spacing:0.02em}
+.user-topbar nav{margin-left:auto;display:flex;gap:8px;align-items:center}
+.nav-link{padding:8px 14px;border-radius:8px;font-size:13px;font-weight:500;color:var(--charcoal);cursor:pointer}
+.nav-link:hover{background:var(--cream)}
+.coin-pill{background:linear-gradient(135deg,var(--gold) 0%,#b8965a 100%);color:var(--burgundy-deep);padding:8px 14px;border-radius:999px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.avatar-btn{width:36px;height:36px;border-radius:50%;overflow:hidden;border:2px solid var(--line);cursor:pointer;display:inline-block}
+.avatar-btn img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+
+.home-hero{background:linear-gradient(135deg,#fff8ee 0%,#fdeed8 100%);padding:48px 0}
+.home-hero-inner{max-width:1140px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.home-hero h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:42px;line-height:1.1;color:var(--charcoal);margin-bottom:12px}
+.home-hero p{color:var(--muted);font-size:16px;margin-bottom:20px;max-width:420px}
+.gender-filter{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.gender-filter label{padding:10px 16px;background:#fff;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.gender-filter label.checked{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
+.home-hero-art{height:340px;position:relative}
+.home-hero-art img{position:absolute;border-radius:20px;object-fit:cover;object-position:center 20%;box-shadow:0 20px 50px rgba(74,20,38,.15)}
+.home-hero-art .a1{width:60%;height:100%;top:0;left:0}
+.home-hero-art .a2{width:42%;height:60%;top:18%;right:0}
+
+.home-section{padding:40px 0}
+.home-section h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:28px;margin-bottom:18px}
+.online-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.online-card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .15s}
+.online-card:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(74,20,38,.12)}
+.online-card .thumb{aspect-ratio:3/4;position:relative;overflow:hidden}
+.online-card .thumb img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.online-badge{position:absolute;top:10px;left:10px;background:rgba(42,138,74,0.95);color:#fff;font-size:10px;font-weight:700;padding:4px 8px;border-radius:99px;letter-spacing:0.06em;text-transform:uppercase}
+.online-card .meta{padding:12px 14px}
+.online-card h4{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;margin:0}
+.online-card .age{color:var(--muted);font-size:13px;margin-top:2px}
+
+/* ============ COIN SHOP ============ */
+.coin-page{padding:48px 0;background:var(--ivory)}
+.coin-page h1{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;margin-bottom:8px;text-align:center}
+.coin-page .sub{text-align:center;color:var(--muted);margin-bottom:32px}
+.coin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:900px;margin:0 auto}
+.coin-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 22px;text-align:center;position:relative}
+.coin-card.popular{border-color:var(--burgundy);border-width:2px}
+.coin-card .pop-tag{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--burgundy);color:#fff;font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:4px 12px;border-radius:99px}
+.coin-emoji{font-size:46px;margin-bottom:10px}
+.coin-amount{font-family:'Inter',sans-serif;font-size:28px;font-weight:800;color:var(--charcoal)}
+.coin-price{color:var(--muted);font-size:14px;margin:4px 0 16px}
+
+/* ============ MATCH SEARCH / CALL ============ */
+.match-frame{max-width:430px;margin:0 auto;background:#1a1a1f;color:#fff;min-height:calc(100vh - 33px)}
+.match-search-stage{background:#15151a;color:#fff;text-align:center;padding:80px 24px;min-height:calc(100vh - 33px);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.match-search-stage .spin{width:80px;height:80px;border-radius:50%;border:3px solid rgba(255,255,255,0.15);border-top-color:var(--gold);animation:spin 1s linear infinite;margin-bottom:24px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.match-search-stage h2{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;margin-bottom:8px}
+.match-search-stage p{color:rgba(255,255,255,0.6);margin-bottom:24px}
+.btn-cancel{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.3);padding:10px 22px;border-radius:99px;font-size:13px;font-weight:600;cursor:pointer}
+
+.match-topbar{background:#fff;color:var(--charcoal);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee}
+.match-topbar .chat-icon{position:relative;font-size:22px;cursor:pointer}
+.badge-num{position:absolute;top:-6px;right:-6px;background:#e63946;color:#fff;font-size:10px;font-weight:700;padding:2px 5px;border-radius:99px;min-width:16px;text-align:center}
+.partner-name{font-weight:600;font-size:17px}
+.menu-icon{font-size:22px;color:var(--muted);cursor:pointer}
+
+.match-stage{aspect-ratio:4/3;background:#000;position:relative;overflow:hidden}
+.partner-video{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.self-tile{position:absolute;top:12px;right:12px;width:88px;height:120px;border-radius:8px;border:1.5px solid rgba(255,255,255,0.4);overflow:hidden;background:#222}
+.self-tile img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.subtitle-overlay{position:absolute;bottom:14px;left:14px;right:14px;background:rgba(0,0,0,0.65);color:#fff;padding:8px 12px;border-radius:8px;font-size:13px;line-height:1.4;backdrop-filter:blur(4px)}
+.subtitle-overlay .ua-line{opacity:0.6;font-size:11px;margin-bottom:2px}
+.subtitle-overlay .en-line{font-weight:500}
+.call-meta{position:absolute;top:12px;left:12px;display:flex;gap:6px}
+.call-meta .pill{background:rgba(0,0,0,0.6);color:#fff;font-size:11px;font-weight:600;padding:5px 9px;border-radius:99px;backdrop-filter:blur(4px)}
+
+.action-bar{background:#1a1a1f;display:grid;grid-template-columns:1fr auto auto 1fr;gap:14px;padding:14px 22px;align-items:center}
+.text-btn{color:#fff;font-size:13px;font-weight:600;letter-spacing:0.06em;background:transparent;cursor:pointer;padding:8px 0}
+.text-btn.left{text-align:left}
+.text-btn.right{text-align:right}
+.circle-btn{width:46px;height:46px;border-radius:50%;background:transparent;border:1.5px solid rgba(255,255,255,0.3);display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;cursor:pointer}
+.circle-btn.danger{background:#e63946;border-color:#e63946}
+
+.match-chat{background:#fafafa;color:var(--charcoal);padding:14px 18px;min-height:200px}
+.chat-messages{display:flex;flex-direction:column;gap:10px}
+.chat-msg{padding:8px 12px;border-radius:14px;max-width:75%;font-size:14px;line-height:1.4}
+.chat-msg.partner{background:#fff;border:1px solid #e8e8eb;align-self:flex-start}
+.chat-msg.me{background:var(--me-bubble);align-self:flex-end}
+.msg-translation{font-style:italic;color:var(--muted);font-size:12px;margin-top:3px}
+.chat-input-row{background:#fff;border-top:1px solid #e8e8eb;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.lang-icon{width:34px;height:34px;border-radius:6px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;cursor:pointer}
+.lang-icon.active{background:var(--gold);color:var(--burgundy-deep)}
+.chat-input-row input{flex:1;border:none;outline:none;font-size:14px;font-family:inherit}
+.send-btn{background:var(--blue);color:#fff;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer}
+
+.match-ended-card{padding:60px 30px;text-align:center;color:#fff;background:#15151a;min-height:calc(100vh - 33px);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.match-ended-card h2{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;margin-bottom:8px}
+.match-ended-card p{color:rgba(255,255,255,0.7);margin-bottom:24px}
+.match-ended-card .stats{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:18px 24px;margin-bottom:28px;width:100%;max-width:340px}
+.match-ended-card .stat-row{display:flex;justify-content:space-between;font-size:14px;padding:6px 0}
+.match-ended-card .stat-row span:first-child{color:rgba(255,255,255,0.6)}
+
+/* ============ CHAT LIST ============ */
+.chat-page{max-width:760px;margin:0 auto;padding:32px 24px}
+.chat-page h1{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;margin-bottom:18px}
+.chat-list-card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.chat-row{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line);cursor:pointer}
+.chat-row:last-child{border-bottom:none}
+.chat-row:hover{background:#fafafa}
+.chat-row .avatar{width:48px;height:48px;border-radius:50%;overflow:hidden;flex-shrink:0}
+.chat-row .avatar img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.chat-row .info{flex:1;min-width:0}
+.chat-row .info h4{font-weight:600;font-size:15px;margin-bottom:3px}
+.chat-row .info p{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-row .time{font-size:11px;color:var(--muted)}
+.chat-row .unread{background:var(--burgundy);color:#fff;font-size:10px;font-weight:700;padding:3px 7px;border-radius:99px;margin-top:4px;display:inline-block}
+
+/* Chat thread */
+.chat-thread-page{max-width:760px;margin:0 auto;padding:24px;display:flex;flex-direction:column;min-height:calc(100vh - 33px)}
+.chat-thread-head{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.chat-thread-head .back{font-size:22px;cursor:pointer;color:var(--muted)}
+.chat-thread-head .avatar{width:40px;height:40px;border-radius:50%;overflow:hidden}
+.chat-thread-head .avatar img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.chat-thread-head h3{font-weight:600;font-size:16px}
+.chat-thread-head .status{font-size:12px;color:var(--green)}
+.chat-thread-body{flex:1;overflow-y:auto;padding:18px 0;display:flex;flex-direction:column;gap:10px}
+
+/* ============ PROFILE-SELF ============ */
+.profile-page{max-width:760px;margin:0 auto;padding:32px 24px}
+.profile-page h1{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;margin-bottom:18px}
+.profile-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px;margin-bottom:18px}
+.profile-card h3{font-weight:600;font-size:16px;margin-bottom:14px}
+.gdpr-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+/* ============ MODEL ============ */
+.model-topbar{background:linear-gradient(90deg,var(--burgundy-deep) 0%,var(--burgundy) 100%);color:var(--gold);padding:14px 0;position:sticky;top:33px;z-index:100;border-bottom:1px solid rgba(201,169,97,0.15)}
+.model-topbar-inner{max-width:1140px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.model-topbar .wordmark{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:24px;color:var(--gold)}
+.role-tag{background:var(--gold);color:var(--burgundy-deep);font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:3px 9px;border-radius:99px}
+.model-topbar .right{margin-left:auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.model-topbar .right .nav-link{color:#fff}
+.online-toggle{display:inline-flex;align-items:center;gap:10px;color:#fff;font-size:13px;font-weight:600;cursor:pointer}
+.toggle-switch{width:42px;height:24px;background:rgba(255,255,255,0.2);border-radius:99px;position:relative;transition:.2s;display:inline-block}
+.toggle-switch:before{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.toggle-switch.on{background:var(--gold)}
+.toggle-switch.on:before{transform:translateX(18px)}
+
+.model-page{max-width:1100px;margin:0 auto;padding:36px 24px}
+.model-greeting{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:500;margin-bottom:6px}
+.model-sub{color:var(--muted);margin-bottom:24px}
+
+.earnings-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:30px}
+.earn-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px}
+.earn-label{font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.earn-value{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--charcoal)}
+.earn-sub{font-size:11px;color:var(--muted);margin-top:4px}
+.earn-card.featured{background:linear-gradient(135deg,var(--burgundy-deep) 0%,var(--burgundy) 100%);border-color:var(--burgundy)}
+.earn-card.featured .earn-label{color:rgba(229,212,168,0.7)}
+.earn-card.featured .earn-value{color:var(--gold)}
+.earn-card.featured .earn-sub{color:rgba(255,255,255,0.6)}
+
+.section-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;margin-bottom:14px;margin-top:8px}
+.calls-table{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:24px}
+.call-row{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);font-size:14px;align-items:center}
+.call-row:last-child{border-bottom:none}
+.call-row.head{background:var(--cream);font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted)}
+.call-caller{display:flex;align-items:center;gap:10px}
+.caller-avatar{width:32px;height:32px;border-radius:50%;overflow:hidden;flex-shrink:0;background:#ddd}
+.caller-avatar img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.call-earn{color:var(--green);font-weight:600}
+.verification-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.v-pill{background:var(--cream);color:var(--burgundy);font-size:11px;font-weight:600;padding:6px 12px;border-radius:99px;letter-spacing:0.04em}
+.v-pill.warn{background:var(--warn-soft);color:var(--warn)}
+
+.model-pending-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:48px 32px;text-align:center;max-width:520px;margin:48px auto}
+.model-pending-card .icon{font-size:64px;margin-bottom:14px}
+.model-pending-card h2{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;margin-bottom:8px}
+.model-pending-card p{color:var(--muted);margin-bottom:18px}
+
+.earnings-ticker{position:absolute;top:12px;left:12px;background:rgba(42,138,74,0.95);color:#fff;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:700;backdrop-filter:blur(4px)}
+
+/* ============ ADMIN ============ */
+.admin-topbar{background:var(--charcoal);color:var(--ivory);padding:12px 0;border-bottom:2px solid var(--gold);position:sticky;top:33px;z-index:100}
+.admin-topbar-inner{max-width:1280px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.admin-topbar .wordmark{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:22px;color:var(--gold)}
+.admin-topbar .role-tag{background:var(--gold);color:var(--burgundy-deep)}
+.admin-topbar .right{margin-left:auto;font-size:13px;color:rgba(250,246,241,0.7)}
+
+.admin-layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 90px)}
+.admin-side{background:#f8f3ec;border-right:1px solid var(--line);padding:18px 0}
+.admin-nav-item{display:flex;align-items:center;justify-content:space-between;padding:11px 24px;font-size:13px;font-weight:500;color:var(--charcoal);border-left:3px solid transparent;cursor:pointer}
+.admin-nav-item:hover{background:rgba(107,31,56,0.04)}
+.admin-nav-item.active{background:#fff;border-left-color:var(--burgundy);color:var(--burgundy);font-weight:600}
+.admin-nav-item .count{background:var(--burgundy);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px;min-width:18px;text-align:center}
+.admin-nav-item .count.alert{background:var(--red)}
+
+.admin-main{background:var(--ivory);padding:28px 36px;overflow-x:auto}
+.admin-main h1{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;margin-bottom:20px}
+.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+.admin-stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px}
+.admin-stat .num{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:var(--burgundy)}
+.admin-stat .num.alert{color:var(--red)}
+.admin-stat .lbl{font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+
+.admin-table{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.admin-row{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr 0.8fr;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);font-size:13px;align-items:center}
+.admin-row.head{background:var(--cream);font-size:10.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted)}
+.admin-row:last-child{border-bottom:none}
+.admin-user-cell{display:flex;align-items:center;gap:10px}
+.admin-user-cell .name{font-weight:600}
+.admin-user-cell .sub{font-size:11px;color:var(--muted)}
+.status-pill{display:inline-block;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:99px;letter-spacing:0.06em;text-transform:uppercase}
+.status-pill.active{background:var(--green-soft);color:var(--green)}
+.status-pill.pending{background:var(--warn-soft);color:var(--warn)}
+.status-pill.suspended{background:var(--red-soft);color:var(--red)}
+.row-action{font-size:11px;font-weight:600;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--charcoal);cursor:pointer;margin-right:4px}
+.row-action.danger{color:var(--red);border-color:var(--red-soft)}
+.row-action:hover{background:#fafafa}
+
+.verif-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.verif-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+.verif-images{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.verif-images > div{aspect-ratio:1;background:var(--cream);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:34px;color:var(--muted);overflow:hidden}
+.verif-images img{width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:8px}
+.verif-card h4{font-weight:600;margin-bottom:6px}
+.verif-card .meta{font-size:12px;color:var(--muted);margin-bottom:12px}
+
+.audit-log{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
+.audit-row{font-size:13px;padding:8px 0;border-bottom:1px dashed var(--line);display:grid;grid-template-columns:140px 1fr 200px;gap:10px}
+.audit-row:last-child{border-bottom:none}
+.audit-row .when{color:var(--muted);font-size:12px}
+.audit-row .who{font-weight:600}
+
+/* ============ COOMEET-STYLE SEARCH HOME ============ */
+.search-shell{max-width:430px;margin:0 auto;background:#0e0e12;color:#fff;min-height:calc(100vh - 33px);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.search-shell:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 10%, rgba(107,31,56,0.25), transparent 60%),radial-gradient(circle at 80% 80%, rgba(201,169,97,0.15), transparent 60%);pointer-events:none}
+.search-shell:after{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px, rgba(255,255,255,0.04) 1px, transparent 0);background-size:6px 6px;pointer-events:none}
+.user-pill{position:relative;z-index:2;background:#fff;color:var(--charcoal);margin:18px 16px 0;border-radius:16px;padding:10px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.user-pill .avatar{width:42px;height:42px;border-radius:50%;background:#e8ddd0;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--muted);overflow:hidden;flex-shrink:0}
+.user-pill .avatar img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.user-pill .info{flex:1;min-width:0}
+.user-pill .info .name{font-weight:700;font-size:15px;line-height:1.2}
+.user-pill .info .badges{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
+.tag-verified{background:var(--burgundy);color:var(--gold);font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:4px}
+.tag-coins-low{background:#e63946;color:#fff;font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:4px;cursor:pointer}
+.user-pill .caret{color:var(--muted);font-size:18px}
+
+.search-stage-inner{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 24px;position:relative;z-index:2}
+.search-headline{font-family:'Inter',sans-serif;font-weight:800;font-size:32px;line-height:1.1;letter-spacing:-0.02em;color:#fff;margin-bottom:6px}
+.search-sub{color:rgba(255,255,255,0.55);font-size:13px;margin-bottom:32px;max-width:280px}
+.gender-pills{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap;justify-content:center}
+.gender-pills label{padding:8px 14px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);border-radius:99px;font-size:12px;font-weight:600;cursor:pointer;color:#fff}
+.gender-pills label.checked{background:var(--gold);color:var(--burgundy-deep);border-color:var(--gold)}
+.btn-search{width:100%;max-width:340px;background:linear-gradient(135deg,var(--gold) 0%,#d4b56e 100%);color:var(--burgundy-deep);font-weight:800;font-size:16px;letter-spacing:0.04em;padding:18px 28px;border-radius:14px;cursor:pointer;border:none;box-shadow:0 12px 30px rgba(201,169,97,.35);font-family:inherit}
+.btn-search:hover{transform:translateY(-1px)}
+.cam-toggle-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:18px;font-size:13px;color:rgba(255,255,255,0.7)}
+.cam-toggle-row .toggle-switch{background:rgba(255,255,255,0.2)}
+.cam-toggle-row .toggle-switch.on{background:var(--gold)}
+
+.tab-nav{position:relative;z-index:2;background:#15151a;border-top:1px solid rgba(255,255,255,0.08);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 0 14px}
+.tab-item{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:600;letter-spacing:0.06em;color:rgba(255,255,255,0.5);cursor:pointer;position:relative}
+.tab-item.active{color:var(--gold)}
+.tab-icon{font-size:22px;line-height:1}
+.tab-item .badge-num{top:-4px;right:auto;left:50%;margin-left:6px;position:absolute}
+
+/* History screen */
+.history-page{max-width:430px;margin:0 auto;background:#0e0e12;color:#fff;min-height:calc(100vh - 33px);display:flex;flex-direction:column}
+.history-head{padding:18px 16px;border-bottom:1px solid rgba(255,255,255,0.08)}
+.history-head h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:24px}
+.history-list{flex:1;padding:8px 0}
+.hist-row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,0.05)}
+.hist-row .avatar{width:48px;height:48px;border-radius:50%;overflow:hidden;border:2px solid var(--gold);flex-shrink:0}
+.hist-row .avatar img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.hist-row .info{flex:1;min-width:0}
+.hist-row .info h4{font-size:15px;font-weight:600;color:#fff}
+.hist-row .info p{font-size:12px;color:rgba(255,255,255,0.5);margin-top:2px}
+.hist-row .meta{font-size:11px;color:rgba(255,255,255,0.4);text-align:right}
+.hist-row .meta .coin-cost{color:var(--gold);margin-top:3px;font-weight:600}
+
+/* Coins-low banner inside match-call */
+.coins-banner{background:#fef9e7;color:#5a4a1a;padding:11px 16px;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600}
+.coins-banner .buy-btn{background:#4caf50;color:#fff;padding:7px 16px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer;border:none;letter-spacing:0.06em}
+
+/* Mask drawer (prototype-only demo per scope) */
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.drawer-head h3{font-weight:600;font-size:15px}
+.drawer-head .close{font-size:22px;color:var(--muted);cursor:pointer}
+
+.mask-drawer{background:#fff;color:var(--charcoal);padding:18px 16px;display:none}
+.mask-drawer.open{display:block}
+.mask-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mask-item{aspect-ratio:1;background:var(--cream);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:30px;cursor:pointer;border:2px solid transparent;text-align:center}
+.mask-item.active{border-color:var(--gold);background:#fff}
+.mask-item .label{font-size:10px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+
+/* Match-call extras */
+.video-controls-stack{position:absolute;bottom:54px;right:12px;display:flex;flex-direction:column;gap:8px;z-index:3}
+.video-ctrl{width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,0.55);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;cursor:pointer;border:none}
+.video-ctrl.active{background:var(--gold);color:var(--burgundy-deep)}
+/* Match ended emoji rating */
+.rate-row{display:flex;justify-content:center;gap:14px;margin:18px 0 24px}
+.rate-emoji{font-size:34px;cursor:pointer;opacity:.7;transition:transform .15s,opacity .15s}
+.rate-emoji:hover,.rate-emoji.selected{opacity:1;transform:scale(1.15)}
+
+/* Chat-thread actions */
+.thread-actions{display:flex;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.thread-actions button{font-size:12px;font-weight:600;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--charcoal);cursor:pointer}
+.thread-actions button.danger{color:var(--red);border-color:var(--red-soft)}
+
+/* Responsive */
+@media (max-width: 920px){
+  .welcome-hero{grid-template-columns:1fr;gap:20px}
+  .hero-photos{height:340px}
+  .hero-headline{font-size:38px}
+  .home-hero-inner{grid-template-columns:1fr}
+  .home-hero-art{height:240px}
+  .stats-grid{grid-template-columns:repeat(3,1fr)}
+  .feature-grid{grid-template-columns:repeat(2,1fr)}
+  .online-grid{grid-template-columns:repeat(2,1fr)}
+  .earnings-grid{grid-template-columns:repeat(2,1fr)}
+  .admin-stats{grid-template-columns:repeat(2,1fr)}
+  .admin-layout{grid-template-columns:1fr}
+  .admin-side{display:flex;overflow-x:auto;padding:8px}
+  .admin-nav-item{white-space:nowrap;border-left:none;border-bottom:3px solid transparent}
+  .admin-nav-item.active{border-left:none;border-bottom-color:var(--burgundy)}
+  .coin-grid{grid-template-columns:1fr}
+  .verif-grid{grid-template-columns:1fr}
+  .admin-row{grid-template-columns:2fr 1fr 1fr;font-size:12px}
+}
+@media (max-width:520px){
+  .row-2{grid-template-columns:1fr}
+  .photo-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-headline{font-size:32px}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .feature-grid{grid-template-columns:1fr}
+  .auth-card,.ob-card{padding:28px 22px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ PERSONA SWITCHER ============ -->
+<div class="persona-switcher">
+  <span class="demo-label">Demo views:</span>
+  <button class="active" data-persona="user" onclick="switchPersona('user')">User</button>
+  <button data-persona="model" onclick="switchPersona('model')">Model</button>
+  <button data-persona="admin" onclick="switchPersona('admin')">Admin</button>
+</div>
+
+<!-- ============ USER FLOW ============ -->
+
+<!-- LANDING -->
+<div id="landing" class="screen active">
+  <div class="welcome-hero-wrap">
+    <div class="welcome-hero">
+      <div>
+        <div class="hero-eyebrow-strip"><span class="dot-pulse"></span> 112 verified members online now</div>
+        <h1 class="hero-headline">Real connection,<br><strong>face to face.</strong></h1>
+        <p class="hero-sub">Video-first dating with live AI translation. Speak Ukrainian, hear English. Every member is ID-verified. No fake profiles. No endless swiping.</p>
+        <div class="hero-ctas">
+          <button class="btn btn-primary" onclick="show('auth-signup')">Sign up free</button>
+          <button class="btn btn-ghost" onclick="show('auth-login')">Log in</button>
+        </div>
+        <div class="hero-trust"><span class="stars">★★★★★</span>4.8 from 1,247 verified members</div>
+      </div>
+      <div class="hero-photos">
+        <img class="p1" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&h=600&q=80" alt="">
+        <img class="p2" src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=400&h=400&q=80" alt="">
+        <img class="p3" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=500&h=500&q=80" alt="">
+        <img class="p4" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=300&h=300&q=80" alt="">
+        <div class="hero-language-pill">
+          <div class="label">Live · UA → EN</div>
+          <div class="ua">«Привіт! Радий тебе бачити»</div>
+          <div class="en">"Hi! Great to see you"</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="welcome-stats">
+    <div class="stats-grid">
+      <div><div class="stat-num">1,247+</div><div class="stat-label">Verified members</div></div>
+      <div><div class="stat-num">142</div><div class="stat-label">Countries</div></div>
+      <div><div class="stat-num">4.8★</div><div class="stat-label">Member rating</div></div>
+      <div><div class="stat-num">24/7</div><div class="stat-label">AI moderation</div></div>
+      <div><div class="stat-num">UA→EN</div><div class="stat-label">Live translation</div></div>
+    </div>
+  </div>
+
+  <div class="welcome-features">
+    <div class="section-head">
+      <div class="eyebrow">Why Connect</div>
+      <h2>A dating platform where video comes first.</h2>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🎥</div>
+        <h3>Video-first</h3>
+        <p>Skip the small talk. Match, click "Start" — you're on a live video call in under 10 seconds.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌐</div>
+        <h3>Live AI translation</h3>
+        <p>Subtitles in real-time. Speak Ukrainian, your match reads English. Powered by Deepgram + GPT-4o.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3>ID-verified</h3>
+        <p>Every member completes Onfido ID + selfie liveness. Zero fake profiles, zero bots.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💎</div>
+        <h3>Pay per minute</h3>
+        <p>Buy coins, spend on calls you enjoy. No subscriptions, no contracts. Cancel by closing the tab.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH-SIGNUP -->
+<div id="auth-signup" class="screen">
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-brand"><div class="wordmark">Connect</div></div>
+      <h1>Create your account</h1>
+      <div class="sub">Free to join. ID verification required before first call.</div>
+      <button class="btn-google" onclick="show('auth-verify')"><span style="font-size:18px;font-weight:800;color:#4285F4">G</span> Continue with Google</button>
+      <div class="divider">or</div>
+      <div class="field"><label>Email</label><input type="email" placeholder="you@example.com"></div>
+      <div class="field"><label>Password</label><input type="password" placeholder="At least 8 characters"></div>
+      <button class="btn btn-primary btn-block" onclick="show('auth-verify')" style="margin-top:8px">Create account</button>
+      <div class="auth-footer">Already have an account? <a onclick="show('auth-login')">Log in</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH-VERIFY -->
+<div id="auth-verify" class="screen">
+  <div class="auth-page">
+    <div class="auth-card" style="text-align:center">
+      <div style="font-size:60px;margin-bottom:14px">📧</div>
+      <h1>Check your email</h1>
+      <div class="sub">We sent a verification link to <strong>you@example.com</strong>. Click it to continue.</div>
+      <button class="btn btn-primary btn-block" onclick="show('onboarding-profile')" style="margin-top:8px">I've verified my email</button>
+      <div class="auth-footer">Didn't get it? <a>Resend email</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH-LOGIN -->
+<div id="auth-login" class="screen">
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-brand"><div class="wordmark">Connect</div></div>
+      <h1>Welcome back</h1>
+      <div class="sub">Log in to your account.</div>
+      <button class="btn-google" onclick="show('home')"><span style="font-size:18px;font-weight:800;color:#4285F4">G</span> Continue with Google</button>
+      <div class="divider">or</div>
+      <div class="field"><label>Email</label><input type="email" placeholder="you@example.com"></div>
+      <div class="field"><label>Password</label><input type="password" placeholder="Your password"></div>
+      <button class="btn btn-primary btn-block" onclick="show('home')" style="margin-top:8px">Log in</button>
+      <div class="auth-footer"><a>Forgot password?</a> · No account? <a onclick="show('auth-signup')">Sign up</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ONBOARDING-PROFILE -->
+<div id="onboarding-profile" class="screen">
+  <div class="ob-page">
+    <div class="ob-card">
+      <div class="ob-progress"><span class="done"></span><span></span><span></span></div>
+      <h1>Tell us about yourself</h1>
+      <div class="sub">Step 1 of 3 — basic profile info.</div>
+      <div class="row-2">
+        <div class="field"><label>First name</label><input value="Alex"></div>
+        <div class="field"><label>Age</label><input type="number" value="32"></div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label>I am</label><select><option>Male</option><option>Female</option><option>Non-binary</option></select></div>
+        <div class="field"><label>Looking for</label><select><option>Female</option><option>Male</option><option>Anyone</option></select></div>
+      </div>
+      <div class="field"><label>About you</label><textarea rows="3" placeholder="A few words about yourself..."></textarea></div>
+      <button class="btn btn-primary btn-block" onclick="show('onboarding-photos')" style="margin-top:8px">Continue</button>
+    </div>
+  </div>
+</div>
+
+<!-- ONBOARDING-PHOTOS -->
+<div id="onboarding-photos" class="screen">
+  <div class="ob-page">
+    <div class="ob-card">
+      <div class="ob-progress"><span class="done"></span><span class="done"></span><span></span></div>
+      <h1>Upload up to 6 photos</h1>
+      <div class="sub">Step 2 of 3 — first photo will be your main avatar. JPG/PNG, max 5MB each.</div>
+      <div class="photo-grid">
+        <div class="photo-slot filled"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&h=400&q=80"></div>
+        <div class="photo-slot filled"><img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=300&h=400&q=80"></div>
+        <div class="photo-slot">+</div>
+        <div class="photo-slot">+</div>
+        <div class="photo-slot">+</div>
+        <div class="photo-slot">+</div>
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:14px">🛡️ Photos are checked by AI moderation before going live.</div>
+      <button class="btn btn-primary btn-block" onclick="show('onboarding-id')">Continue</button>
+    </div>
+  </div>
+</div>
+
+<!-- ONBOARDING-ID -->
+<div id="onboarding-id" class="screen">
+  <div class="ob-page">
+    <div class="ob-card">
+      <div class="ob-progress"><span class="done"></span><span class="done"></span><span class="done"></span></div>
+      <h1>Verify your identity</h1>
+      <div class="sub">Step 3 of 3 — required before your first call. Powered by Onfido.</div>
+      <div class="id-step">
+        <div class="icon">🪪</div>
+        <h3>Step A — Government ID</h3>
+        <p>Take a photo of your passport, driving licence, or national ID.</p>
+      </div>
+      <div class="id-step">
+        <div class="icon">🤳</div>
+        <h3>Step B — Selfie liveness</h3>
+        <p>Quick selfie + turn-your-head check to confirm it's you.</p>
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:14px">Reviewed by our team within 24 hours. You'll get an email when approved.</div>
+      <button class="btn btn-primary btn-block" onclick="show('home')">Submit for review</button>
+    </div>
+  </div>
+</div>
+
+<!-- HOME (Coomeet-style search · no public model list) -->
+<div id="home" class="screen">
+  <div class="search-shell">
+    <div class="user-pill" onclick="show('profile-self')">
+      <div class="avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&h=120&q=80"></div>
+      <div class="info">
+        <div class="name">Alex</div>
+        <div class="badges">
+          <span class="tag-verified">✓ Verified</span>
+          <span class="tag-coins-low" onclick="event.stopPropagation();show('coin-shop')">Coins low · 12</span>
+        </div>
+      </div>
+      <span class="caret">⌄</span>
+    </div>
+
+    <div class="search-stage-inner">
+      <div class="search-headline">Real connection,<br>face to face.</div>
+      <div class="search-sub">Tap Start. Get matched with a verified, ID-checked member in seconds. UA → EN live translation built in.</div>
+
+      <button class="btn-search" onclick="show('match-search')">Start search</button>
+
+      <div class="cam-toggle-row">
+        <span>📷 Enable my camera</span>
+        <span class="toggle-switch on" onclick="this.classList.toggle('on')"></span>
+      </div>
+
+      <div style="margin-top:18px;font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:0.04em">Looking for: <span style="color:var(--gold);font-weight:600">Women</span> · <a onclick="show('profile-self')" style="color:rgba(255,255,255,0.55);text-decoration:underline;cursor:pointer">change in Settings</a></div>
+    </div>
+
+    <div class="tab-nav">
+      <div class="tab-item" onclick="goTab(this,'history')"><span class="tab-icon">⌚</span><span>History</span></div>
+      <div class="tab-item active" onclick="goTab(this,'home')"><span class="tab-icon">🔍</span><span>Search</span></div>
+      <div class="tab-item" onclick="goTab(this,'chat-list')"><span class="tab-icon">✉️</span><span>Messages</span><span class="badge-num">3</span></div>
+      <div class="tab-item" onclick="goTab(this,'profile-self')"><span class="tab-icon">⚙️</span><span>Settings</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- HISTORY (past matches — no public pool list) -->
+<div id="history" class="screen">
+  <div class="history-page">
+    <div class="history-head">
+      <h1>Recent matches</h1>
+      <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-top:2px">Continue chats from people you've already met.</div>
+    </div>
+    <div class="history-list">
+      <div class="hist-row" onclick="show('chat-thread')">
+        <div class="avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&h=120&q=80"></div>
+        <div class="info"><h4>Anastasiia</h4><p>Today · 14 min · UA → EN</p></div>
+        <div class="meta">2m<div class="coin-cost">🪙 −42</div></div>
+      </div>
+      <div class="hist-row" onclick="show('chat-thread')">
+        <div class="avatar"><img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=120&h=120&q=80"></div>
+        <div class="info"><h4>Mariia</h4><p>Yesterday · 8 min</p></div>
+        <div class="meta">1d<div class="coin-cost">🪙 −24</div></div>
+      </div>
+      <div class="hist-row" onclick="show('chat-thread')">
+        <div class="avatar"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=120&h=120&q=80"></div>
+        <div class="info"><h4>Sofiia</h4><p>2 days ago · 22 min</p></div>
+        <div class="meta">2d<div class="coin-cost">🪙 −66</div></div>
+      </div>
+      <div class="hist-row" onclick="show('chat-thread')">
+        <div class="avatar"><img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=120&h=120&q=80"></div>
+        <div class="info"><h4>Kateryna</h4><p>5 days ago · 5 min</p></div>
+        <div class="meta">5d<div class="coin-cost">🪙 −15</div></div>
+      </div>
+    </div>
+    <div class="tab-nav">
+      <div class="tab-item active" onclick="goTab(this,'history')"><span class="tab-icon">⌚</span><span>History</span></div>
+      <div class="tab-item" onclick="goTab(this,'home')"><span class="tab-icon">🔍</span><span>Search</span></div>
+      <div class="tab-item" onclick="goTab(this,'chat-list')"><span class="tab-icon">✉️</span><span>Messages</span></div>
+      <div class="tab-item" onclick="goTab(this,'profile-self')"><span class="tab-icon">⚙️</span><span>Settings</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- COIN SHOP -->
+<div id="coin-shop" class="screen">
+  <div class="user-topbar">
+    <div class="user-topbar-inner">
+      <div class="wordmark">Connect</div>
+      <nav>
+        <span class="nav-link" onclick="show('home')">← Back</span>
+        <span class="coin-pill">🪙 248 coins</span>
+      </nav>
+    </div>
+  </div>
+  <div class="coin-page container">
+    <h1>Buy coins</h1>
+    <div class="sub" style="text-align:center;color:var(--muted);margin-bottom:32px">Coins are spent per minute on video calls. No subscription. Powered by Stripe.</div>
+    <div class="coin-grid">
+      <div class="coin-card"><div class="coin-emoji">🪙</div><div class="coin-amount">100</div><div class="coin-price">$9.99 · ~10 min</div><button class="btn btn-ghost btn-block">Buy</button></div>
+      <div class="coin-card popular"><div class="pop-tag">Most popular</div><div class="coin-emoji">💰</div><div class="coin-amount">500</div><div class="coin-price">$39.99 · ~50 min · save 20%</div><button class="btn btn-primary btn-block">Buy</button></div>
+      <div class="coin-card"><div class="coin-emoji">💎</div><div class="coin-amount">1,200</div><div class="coin-price">$79.99 · ~120 min · save 33%</div><button class="btn btn-ghost btn-block">Buy</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- MATCH-SEARCH -->
+<div id="match-search" class="screen">
+  <div class="match-search-stage">
+    <div class="spin"></div>
+    <h2>Finding a match…</h2>
+    <p>Looking for women online · UA & EN speakers</p>
+    <button class="btn-cancel" onclick="show('home')">Cancel</button>
+  </div>
+</div>
+
+<!-- MATCH-CALL — Coomeet-style -->
+<div id="match-call" class="screen">
+  <div class="match-frame">
+    <div class="match-topbar">
+      <div class="chat-icon" onclick="show('chat-list')">✉️<span class="badge-num">3</span></div>
+      <div class="partner-name" id="match-partner-name">Anastasiia</div>
+      <div class="menu-icon" onclick="toggleReportMenu()">⋮</div>
+    </div>
+    <div class="match-stage">
+      <img class="partner-video" id="match-partner-img" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&h=600&q=80">
+      <div class="self-tile"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&h=300&q=80"></div>
+      <div class="call-meta">
+        <span class="pill">⏱ 02:14</span>
+        <span class="pill">🪙 −3/min</span>
+      </div>
+      <div class="video-controls-stack">
+        <button class="video-ctrl active" title="Sound">🔊</button>
+        <button class="video-ctrl" title="Camera flip" onclick="this.classList.toggle('active')">📷</button>
+        <button class="video-ctrl active" title="Mute self" onclick="this.classList.toggle('active')">🎤</button>
+        <button class="video-ctrl" id="mask-btn" title="Face mask · prototype demo only" onclick="toggleMask()">🎭</button>
+      </div>
+      <div class="subtitle-overlay">
+        <div class="ua-line">«Дуже приємно познайомитися! Як твої справи?»</div>
+        <div class="en-line">"So nice to meet you! How are you doing?"</div>
+      </div>
+    </div>
+    <div class="action-bar" style="grid-template-columns:1fr 1fr">
+      <button class="text-btn left" onclick="show('match-ended')">STOP</button>
+      <button class="text-btn right" onclick="show('match-search')">NEXT ›</button>
+    </div>
+    <div class="coins-banner" id="coins-banner">
+      <span>⚠ Coins low · 12 left (~4 min)</span>
+      <button class="buy-btn" onclick="show('coin-shop')">Buy</button>
+    </div>
+    <div class="mask-drawer" id="mask-drawer">
+      <div class="drawer-head"><h3>Face mask <span style="font-size:10px;font-weight:600;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-left:8px">Prototype demo</span></h3><span class="close" onclick="toggleMask()">×</span></div>
+      <div class="mask-grid">
+        <div class="mask-item active" onclick="setMask(this,'none')">🚫<span class="label">Off</span></div>
+        <div class="mask-item" onclick="setMask(this,'blur')">🌫<span class="label">Blur</span></div>
+        <div class="mask-item" onclick="setMask(this,'cat')">🐱<span class="label">Cat</span></div>
+        <div class="mask-item" onclick="setMask(this,'glow')">✨<span class="label">Glow</span></div>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-top:10px;font-style:italic">Face-mask AI is demoed in prototype only — not promised in MVP per scope.</div>
+    </div>
+    <div class="match-chat" id="match-chat">
+      <div class="chat-messages">
+        <div class="chat-msg partner">Hi! Where are you from?<div class="msg-translation">Привіт! Звідки ти?</div></div>
+        <div class="chat-msg me">Hey, I'm from London 🇬🇧</div>
+        <div class="chat-msg partner">Cool! I love London ❤️</div>
+      </div>
+    </div>
+    <div class="chat-input-row">
+      <span class="lang-icon active">EN</span>
+      <input placeholder="Type a message…">
+      <span class="send-btn">➤</span>
+    </div>
+  </div>
+</div>
+
+<!-- MATCH-ENDED — Coomeet-style rating -->
+<div id="match-ended" class="screen">
+  <div class="match-ended-card">
+    <div style="width:120px;height:120px;border-radius:50%;border:3px solid var(--gold);overflow:hidden;margin-bottom:16px">
+      <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&h=300&q=80" style="width:100%;height:100%;object-fit:cover;object-position:center 20%">
+    </div>
+    <h2 id="ended-name">Anastasiia</h2>
+    <p style="color:rgba(255,255,255,0.55);margin-bottom:8px">Chat ended</p>
+    <p style="font-weight:500;margin-bottom:6px">Please rate your chat</p>
+    <div class="rate-row">
+      <span class="rate-emoji" onclick="selectRating(this)">😡</span>
+      <span class="rate-emoji" onclick="selectRating(this)">😞</span>
+      <span class="rate-emoji" onclick="selectRating(this)">😐</span>
+      <span class="rate-emoji" onclick="selectRating(this)">🙂</span>
+      <span class="rate-emoji" onclick="selectRating(this)">😍</span>
+    </div>
+    <div class="stats">
+      <div class="stat-row"><span>Duration</span><span>2 min 14 s</span></div>
+      <div class="stat-row"><span>Coins spent</span><span>🪙 6</span></div>
+      <div class="stat-row"><span>Coins left</span><span>🪙 242</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;width:100%;max-width:340px">
+      <button class="btn btn-gold btn-block" onclick="show('match-search')">Keep searching</button>
+      <button class="btn btn-ghost btn-block" style="background:rgba(255,255,255,0.06);color:#fff;border-color:rgba(255,255,255,0.15)" onclick="show('home')">Back to search</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHAT-LIST -->
+<div id="chat-list" class="screen">
+  <div class="user-topbar">
+    <div class="user-topbar-inner">
+      <div class="wordmark">Connect</div>
+      <nav>
+        <span class="nav-link" onclick="show('home')">← Back</span>
+        <span class="coin-pill">🪙 248 coins</span>
+      </nav>
+    </div>
+  </div>
+  <div class="chat-page">
+    <h1>Messages</h1>
+    <div class="chat-list-card">
+      <div class="chat-row" onclick="show('chat-thread')">
+        <div class="avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&h=120&q=80"></div>
+        <div class="info"><h4>Anastasiia</h4><p>Hi! Where are you from?</p></div>
+        <div style="text-align:right"><div class="time">2m</div><div class="unread">1</div></div>
+      </div>
+      <div class="chat-row" onclick="show('chat-thread')">
+        <div class="avatar"><img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=120&h=120&q=80"></div>
+        <div class="info"><h4>Mariia</h4><p>That sounds fun! Maybe tomorrow?</p></div>
+        <div style="text-align:right"><div class="time">1h</div></div>
+      </div>
+      <div class="chat-row" onclick="show('chat-thread')">
+        <div class="avatar"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=120&h=120&q=80"></div>
+        <div class="info"><h4>Sofiia</h4><p>Good night ✨</p></div>
+        <div style="text-align:right"><div class="time">Yest</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHAT-THREAD -->
+<div id="chat-thread" class="screen">
+  <div class="user-topbar">
+    <div class="user-topbar-inner">
+      <div class="wordmark">Connect</div>
+      <nav><span class="nav-link" onclick="show('chat-list')">← Messages</span></nav>
+    </div>
+  </div>
+  <div class="chat-thread-page">
+    <div class="chat-thread-head">
+      <span class="back" onclick="show('chat-list')">‹</span>
+      <div class="avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&h=120&q=80"></div>
+      <div style="flex:1"><h3>Anastasiia</h3><div class="status">● Online</div></div>
+    </div>
+    <div class="thread-actions">
+      <button class="danger">🚫 Block</button>
+      <button class="danger">⚑ Report</button>
+    </div>
+    <div class="chat-thread-body">
+      <div class="chat-msg partner">Hi! Where are you from?<div class="msg-translation">Привіт! Звідки ти?</div></div>
+      <div class="chat-msg me">From London! And you?</div>
+      <div class="chat-msg partner">Kyiv. Have you been to Ukraine?<div class="msg-translation">Київ. Ти був в Україні?</div></div>
+      <div class="chat-msg me">Once, in 2019 ❤️</div>
+      <div class="chat-msg partner">Cool! What did you like most?<div class="msg-translation">Класно! Що тобі найбільше сподобалось?</div></div>
+    </div>
+    <div class="chat-input-row" style="border-radius:0 0 14px 14px">
+      <span class="lang-icon active">EN</span>
+      <input placeholder="Type a message…">
+      <span class="send-btn">➤</span>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE-SELF -->
+<div id="profile-self" class="screen">
+  <div class="user-topbar">
+    <div class="user-topbar-inner">
+      <div class="wordmark">Connect</div>
+      <nav><span class="nav-link" onclick="show('home')">← Home</span></nav>
+    </div>
+  </div>
+  <div class="profile-page">
+    <h1>Your profile</h1>
+    <div class="profile-card">
+      <h3>Photos</h3>
+      <div class="photo-grid">
+        <div class="photo-slot filled"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&h=400&q=80"></div>
+        <div class="photo-slot filled"><img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=300&h=400&q=80"></div>
+        <div class="photo-slot">+</div>
+      </div>
+    </div>
+    <div class="profile-card">
+      <h3>Profile info</h3>
+      <div class="row-2">
+        <div class="field"><label>Name</label><input value="Alex"></div>
+        <div class="field"><label>Age</label><input value="32"></div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label>I am</label><select><option>Male</option><option>Female</option><option>Non-binary</option></select></div>
+        <div class="field"><label>I'm looking for</label><select><option selected>Women</option><option>Men</option><option>Anyone</option></select></div>
+      </div>
+      <div class="field"><label>Bio</label><textarea rows="2">Photographer, traveller, into good food and bad jokes.</textarea></div>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px;font-style:italic">Used for random match filter (module 4 · gender filter).</div>
+    </div>
+    <div class="profile-card">
+      <h3>Privacy & data (GDPR)</h3>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:8px">You can export all your data, or delete your account permanently. Both actions are processed within 30 days.</p>
+      <div class="gdpr-actions">
+        <button class="btn btn-ghost btn-sm">Export my data</button>
+        <button class="btn btn-danger btn-sm">Delete account</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODEL FLOW ============ -->
+
+<!-- MODEL-SIGNUP -->
+<div id="model-signup" class="screen">
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-brand"><div class="wordmark">Connect</div><div class="role-tag" style="display:inline-block;margin-top:6px">Model side</div></div>
+      <h1>Become a model</h1>
+      <div class="sub">Earn coins for video calls. Withdraw via Stripe Connect Express to your bank.</div>
+      <div class="field"><label>Email</label><input type="email" placeholder="you@example.com"></div>
+      <div class="field"><label>Password</label><input type="password" placeholder="At least 8 characters"></div>
+      <div style="font-size:12px;color:var(--muted);margin:8px 0 14px">✓ I confirm I'm 18+ and willing to complete ID verification.</div>
+      <button class="btn btn-primary btn-block" onclick="show('model-onboarding')">Continue</button>
+      <div class="auth-footer">Already a model? <a onclick="show('model-dash')">Log in</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODEL-ONBOARDING -->
+<div id="model-onboarding" class="screen">
+  <div class="ob-page">
+    <div class="ob-card">
+      <div class="ob-progress"><span class="done"></span><span class="done"></span><span class="done"></span></div>
+      <h1>Profile, photos & ID</h1>
+      <div class="sub">Same 3-step onboarding as users. Once submitted, our team reviews your application.</div>
+      <div class="row-2">
+        <div class="field"><label>Display name</label><input value="Anastasiia"></div>
+        <div class="field"><label>Age</label><input type="number" value="28"></div>
+      </div>
+      <div class="field"><label>City</label><input value="Kyiv"></div>
+      <div class="field"><label>Bio</label><textarea rows="2">Photographer & coffee addict. Love long talks and short trips.</textarea></div>
+      <div style="margin:14px 0 8px;font-weight:600;font-size:14px">Photos (1 of 6 uploaded)</div>
+      <div class="photo-grid">
+        <div class="photo-slot filled"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&h=400&q=80"></div>
+        <div class="photo-slot">+</div><div class="photo-slot">+</div>
+      </div>
+      <div class="id-step" style="margin-top:14px">
+        <div class="icon">🪪</div>
+        <h3>ID + selfie liveness</h3>
+        <p>Onfido verification — required for all models.</p>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="show('model-pending')">Submit for review</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODEL-PENDING -->
+<div id="model-pending" class="screen">
+  <div class="ob-page">
+    <div class="model-pending-card">
+      <div class="icon">⏳</div>
+      <h2>Verification pending</h2>
+      <p>Our team is reviewing your application. You'll receive an email when approved — usually within 24 hours.</p>
+      <div class="verification-row" style="justify-content:center">
+        <span class="v-pill">Profile complete</span>
+        <span class="v-pill">Photos uploaded</span>
+        <span class="v-pill warn">ID under review</span>
+      </div>
+      <button class="btn btn-ghost" onclick="show('model-dash')" style="margin-top:14px">[Demo] Skip to dashboard</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODEL-DASH -->
+<div id="model-dash" class="screen">
+  <div class="model-topbar">
+    <div class="model-topbar-inner">
+      <div class="wordmark">Connect</div>
+      <span class="role-tag">Model</span>
+      <div class="right">
+        <span class="online-toggle" onclick="toggleOnline(this)"><span class="toggle-switch on"></span> <span class="toggle-label">Online</span></span>
+        <span class="nav-link" onclick="show('model-payouts')">💳 Payouts</span>
+        <span class="nav-link" onclick="show('model-chat-list')">💬 Messages</span>
+      </div>
+    </div>
+  </div>
+  <div class="model-page">
+    <div class="model-greeting">Welcome back, Anastasiia</div>
+    <div class="model-sub">You're online and visible to verified members. 12 calls today.</div>
+
+    <div class="earnings-grid">
+      <div class="earn-card featured">
+        <div class="earn-label">Today's earnings</div>
+        <div class="earn-value">🪙 184</div>
+        <div class="earn-sub">≈ €37.00</div>
+      </div>
+      <div class="earn-card">
+        <div class="earn-label">This week</div>
+        <div class="earn-value">🪙 1,240</div>
+        <div class="earn-sub">≈ €248.00</div>
+      </div>
+      <div class="earn-card">
+        <div class="earn-label">Wallet balance</div>
+        <div class="earn-value">🪙 3,420</div>
+        <div class="earn-sub">≈ €684.00 · withdrawable</div>
+      </div>
+      <div class="earn-card">
+        <div class="earn-label">Avg call rating</div>
+        <div class="earn-value">4.9 ★</div>
+        <div class="earn-sub">last 50 calls</div>
+      </div>
+    </div>
+
+    <div class="section-title">Verification status</div>
+    <div class="verification-row">
+      <span class="v-pill">✓ ID verified</span>
+      <span class="v-pill">✓ Liveness check</span>
+      <span class="v-pill">✓ Bank account linked</span>
+      <span class="v-pill warn">2 strikes (1 left)</span>
+    </div>
+
+    <div class="section-title">Recent calls</div>
+    <div class="calls-table">
+      <div class="call-row head"><div>Caller</div><div>Duration</div><div>Earned</div><div>Rating</div></div>
+      <div class="call-row"><div class="call-caller"><div class="caller-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=80&h=80&q=80"></div>Alex M.</div><div>14 min</div><div class="call-earn">+🪙 42</div><div>★★★★★</div></div>
+      <div class="call-row"><div class="call-caller"><div class="caller-avatar"><img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=80&h=80&q=80"></div>Marco P.</div><div>8 min</div><div class="call-earn">+🪙 24</div><div>★★★★☆</div></div>
+      <div class="call-row"><div class="call-caller"><div class="caller-avatar"><img src="https://images.unsplash.com/photo-1463453091185-61582044d556?auto=format&fit=crop&w=80&h=80&q=80"></div>Stefan H.</div><div>22 min</div><div class="call-earn">+🪙 66</div><div>★★★★★</div></div>
+    </div>
+    <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="show('model-call')">[Demo] Start incoming call</button>
+      <button class="btn btn-ghost" onclick="show('model-payouts')">Withdraw</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODEL-CALL -->
+<div id="model-call" class="screen">
+  <div class="match-frame">
+    <div class="match-topbar">
+      <div class="chat-icon">💬<span class="badge-num">1</span></div>
+      <div class="partner-name">Alex M.</div>
+      <div class="menu-icon">⋮</div>
+    </div>
+    <div class="match-stage">
+      <img class="partner-video" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&h=600&q=80">
+      <div class="self-tile"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&h=300&q=80"></div>
+      <div class="earnings-ticker">+🪙 9 earned</div>
+      <div class="call-meta" style="top:48px"><span class="pill">⏱ 03:00</span></div>
+      <div class="subtitle-overlay">
+        <div class="ua-line">Я сказала: «Так, я з Києва»</div>
+        <div class="en-line">"Yes, I'm from Kyiv" (your speech translated for caller)</div>
+      </div>
+    </div>
+    <div class="action-bar">
+      <button class="text-btn left" onclick="show('model-dash')">END</button>
+      <button class="circle-btn">🎤</button>
+      <button class="circle-btn">📷</button>
+      <span style="color:#fff;font-size:13px;font-weight:600;text-align:right">+🪙 9</span>
+    </div>
+    <div class="match-chat" style="min-height:140px">
+      <div class="chat-messages">
+        <div class="chat-msg partner">Hey! Where are you from?</div>
+        <div class="chat-msg me">Kyiv 🇺🇦<div class="msg-translation" style="color:#999">Sent as: "Київ"</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODEL-CHAT-LIST -->
+<div id="model-chat-list" class="screen">
+  <div class="model-topbar">
+    <div class="model-topbar-inner">
+      <div class="wordmark">Connect</div>
+      <span class="role-tag">Model</span>
+      <div class="right"><span class="nav-link" onclick="show('model-dash')">← Dashboard</span></div>
+    </div>
+  </div>
+  <div class="chat-page">
+    <h1>Messages</h1>
+    <div class="chat-list-card">
+      <div class="chat-row" onclick="show('model-chat-thread')">
+        <div class="avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&h=120&q=80"></div>
+        <div class="info"><h4>Alex M.</h4><p>Hi! How are you?</p></div>
+        <div style="text-align:right"><div class="time">5m</div><div class="unread">2</div></div>
+      </div>
+      <div class="chat-row" onclick="show('model-chat-thread')">
+        <div class="avatar"><img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=120&h=120&q=80"></div>
+        <div class="info"><h4>Marco P.</h4><p>Loved our chat yesterday ❤️</p></div>
+        <div style="text-align:right"><div class="time">3h</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODEL-CHAT-THREAD -->
+<div id="model-chat-thread" class="screen">
+  <div class="model-topbar">
+    <div class="model-topbar-inner">
+      <div class="wordmark">Connect</div>
+      <span class="role-tag">Model</span>
+      <div class="right"><span class="nav-link" onclick="show('model-chat-list')">← Messages</span></div>
+    </div>
+  </div>
+  <div class="chat-thread-page">
+    <div class="chat-thread-head">
+      <span class="back" onclick="show('model-chat-list')">‹</span>
+      <div class="avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&h=120&q=80"></div>
+      <div><h3>Alex M.</h3><div class="status">● Online</div></div>
+    </div>
+    <div class="chat-thread-body">
+      <div class="chat-msg partner">Hi! How are you?</div>
+      <div class="chat-msg me">Hi 👋 Doing great, you?<div class="msg-translation">Sent as: "Привіт 👋 Чудово, а ти?"</div></div>
+      <div class="chat-msg partner">Same! When are you online tomorrow?</div>
+    </div>
+    <div class="chat-input-row" style="border-radius:0 0 14px 14px">
+      <span class="lang-icon active">UA</span>
+      <input placeholder="Type a message…">
+      <span class="send-btn">➤</span>
+    </div>
+  </div>
+</div>
+
+<!-- MODEL-PAYOUTS -->
+<div id="model-payouts" class="screen">
+  <div class="model-topbar">
+    <div class="model-topbar-inner">
+      <div class="wordmark">Connect</div>
+      <span class="role-tag">Model</span>
+      <div class="right"><span class="nav-link" onclick="show('model-dash')">← Dashboard</span></div>
+    </div>
+  </div>
+  <div class="model-page">
+    <div class="model-greeting">Payouts</div>
+    <div class="model-sub">Powered by Stripe Connect Express. Withdrawals settle in 1–2 business days.</div>
+    <div class="earnings-grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="earn-card featured"><div class="earn-label">Withdrawable</div><div class="earn-value">€684.00</div><div class="earn-sub">🪙 3,420 coins</div></div>
+      <div class="earn-card"><div class="earn-label">Pending</div><div class="earn-value">€42.00</div><div class="earn-sub">clears in 24h</div></div>
+      <div class="earn-card"><div class="earn-label">Lifetime paid</div><div class="earn-value">€8,420</div><div class="earn-sub">since Jan 2026</div></div>
+    </div>
+    <div style="margin-bottom:24px"><button class="btn btn-primary">Withdraw to bank</button> <span style="font-size:13px;color:var(--muted);margin-left:10px">→ IBAN UA…6201 (verified)</span></div>
+    <div class="section-title">Withdrawal history</div>
+    <div class="calls-table">
+      <div class="call-row head"><div>Date</div><div>Amount</div><div>Method</div><div>Status</div></div>
+      <div class="call-row"><div>Apr 28, 2026</div><div>€420.00</div><div>SEPA · Stripe</div><div><span class="status-pill active">Paid</span></div></div>
+      <div class="call-row"><div>Apr 14, 2026</div><div>€380.00</div><div>SEPA · Stripe</div><div><span class="status-pill active">Paid</span></div></div>
+      <div class="call-row"><div>Apr 1, 2026</div><div>€512.00</div><div>SEPA · Stripe</div><div><span class="status-pill active">Paid</span></div></div>
+    </div>
+    <div style="font-size:12px;color:var(--muted);margin-top:14px;font-style:italic">MVP supports SEPA payouts via Stripe Connect Express only.</div>
+  </div>
+</div>
+
+<!-- ============ ADMIN FLOW ============ -->
+
+<!-- ADMIN-LOGIN -->
+<div id="admin-login" class="screen">
+  <div class="auth-page" style="background:linear-gradient(135deg,#2A1A1F 0%,#4A1426 100%)">
+    <div class="auth-card">
+      <div class="auth-brand"><div class="wordmark">Connect</div><div class="role-tag" style="display:inline-block;margin-top:6px">Admin console</div></div>
+      <h1>Sign in</h1>
+      <div class="sub">RBAC-protected. MFA required.</div>
+      <div class="field"><label>Email</label><input value="admin@connect.dating"></div>
+      <div class="field"><label>Password</label><input type="password" value="••••••••"></div>
+      <div class="field"><label>MFA code</label><input value="123 456"></div>
+      <button class="btn btn-primary btn-block" onclick="show('admin')">Log in</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div id="admin" class="screen">
+  <div class="admin-topbar">
+    <div class="admin-topbar-inner">
+      <div class="wordmark">Connect</div>
+      <span class="role-tag">Admin</span>
+      <div class="right">admin@connect.dating · <a style="color:var(--gold);cursor:pointer" onclick="show('admin-login')">Sign out</a></div>
+    </div>
+  </div>
+  <div class="admin-layout">
+    <div class="admin-side">
+      <div class="admin-nav-item active" onclick="goAdmin(this,'admin')">Dashboard</div>
+      <div class="admin-nav-item" onclick="goAdmin(this,'admin-users')">Users <span class="count">2,841</span></div>
+      <div class="admin-nav-item" onclick="goAdmin(this,'admin-verification')">Verification <span class="count alert">12</span></div>
+      <div class="admin-nav-item" onclick="goAdmin(this,'admin-moderation')">Moderation <span class="count alert">3</span></div>
+      <div class="admin-nav-item" onclick="goAdmin(this,'admin-finance')">Finance</div>
+      <div class="admin-nav-item" onclick="goAdmin(this,'admin-audit')">Audit log</div>
+    </div>
+    <div class="admin-main">
+      <h1>Dashboard</h1>
+      <div class="admin-stats">
+        <div class="admin-stat"><div class="num">2,841</div><div class="lbl">Total users</div></div>
+        <div class="admin-stat"><div class="num">112</div><div class="lbl">Online now</div></div>
+        <div class="admin-stat"><div class="num">€18,420</div><div class="lbl">Revenue · today</div></div>
+        <div class="admin-stat"><div class="num alert">12</div><div class="lbl">Pending verifications</div></div>
+      </div>
+      <div class="section-title">Recent activity</div>
+      <div class="audit-log">
+        <div class="audit-row"><div class="when">10:42 today</div><div><span class="who">Anastasiia K.</span> completed ID verification</div><div>moderator@connect.dating</div></div>
+        <div class="audit-row"><div class="when">10:18 today</div><div>NSFW auto-flag (0.91) on call <code>cr_8x42</code> · <strong>auto-cut</strong></div><div>system</div></div>
+        <div class="audit-row"><div class="when">09:55 today</div><div>Payout <strong>€420</strong> released to model #1183</div><div>finance@connect.dating</div></div>
+        <div class="audit-row"><div class="when">09:12 today</div><div>User <span class="who">spammer42</span> banned (3 strikes)</div><div>admin@connect.dating</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN-USERS -->
+<div id="admin-users" class="screen">
+  <div class="admin-topbar">
+    <div class="admin-topbar-inner">
+      <div class="wordmark">Connect</div><span class="role-tag">Admin</span>
+      <div class="right">admin@connect.dating</div>
+    </div>
+  </div>
+  <div class="admin-layout">
+    <div class="admin-side">
+      <div class="admin-nav-item" onclick="goAdmin(this,'admin')">Dashboard</div>
+      <div class="admin-nav-item active" onclick="goAdmin(this,'admin-users')">Users <span class="count">2,841</span></div>
+      <div class="admin-nav-item" onclick="goAdmin(this,'admin-verification')">Verification <span class="count alert">12</span></div>
+      <div class="admin-nav-item" onclick="goAdmin(this,'admin-moderation')">Moderation <span class="count alert">3</span></div>
+      <div class="admin-nav-item" onclick="goAdmin(this,'admin-finance')">Finance</div>
+      <div class="admin-nav-item" onclick="goAdmin(this,'admin-audit')">Audit log</div>
+    </div>
+    <div class="admin-main">
+      <h1>Users</h1>
+      <div style="margin-bottom:14px"><input placeholder="Search by email, name, ID…" style="width:100%;max-width:340px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;font-family:inherit"></div>
+      <div class="admin-table">
+        <div class="admin-row head"><div>User</div><div>Role</div><div>Joined</div><div>Coins</div><div>Status</div><div>Actions</div></div>
+        <div class="admin-row">
+          <div class="admin-user-cell"><div class="caller-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&h=80&q=80"></div><div><div class="name">Anastasiia K.</div><div class="sub">anastasiia@rebel.…</div></div></div>
+          <div>Model</div><div>Apr 12, 2026</div><div>🪙 3,420</div><div><span class="status-pill active">Active</span></div>
+          <div><button class="row-action">View</button></div>
+        </div>
+        <div class="admin-row">
+          <div class="admin-user-cell"><div class="caller-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=80&h=80&q=80"></div><div><div class="name">Alex M.</div><div class="sub">alex@example.com</div></div></div>
+          <div>User</div><div>Mar 4, 2026</div><div>🪙 248</div><div><span class="status-pill active">Active</span></div>
+          <div><button class="row-action">View</button></div>
+        </div>
+        <div class="admin-row">
+          <div class="admin-user-cell"><div class="caller-avatar"><img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=80&h=80&q=80"></div><div><div class="name">Mariia L.</div><div class="sub">mariia@rebel.…</div></div></div>
+          <div>Model</div><div>Apr 28, 2026</div><div>🪙 0</div><div><span class="status-pill pending">Pending ID</span></div>
+          <div><button class="row-action">Review</button></div>
+        </div>
+        <div class="admin-row">
+          <div class="admin-user-cell"><div class="caller-avatar"></div><div><div class="name">spammer42</div><div class="sub">spam@temp.io</div></div></div>
+          <div>User</div><div>Apr 30, 2026</div><div>🪙 0</div><div><span class="status-pill suspended">Banned</span></div>
+          <div><button class="row-action">Unban</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN-VERIFICATION -->
+<div id="admin-verification" class="screen">
+  <div class="admin-topbar">
+    <div class="admin-topbar-inner"><div class="wordmark">Connect</div><span class="role-tag">Admin</span><div class="right">admin@connect.dating</div></div>
+  </div>
+  <div class="admin-layout">
+    <div class="admin-side">
+      <div class="admin-nav-item" onclick="goAdmin(this,'admin')">Dashboard</div>
+      <div class="admin-nav-item" onclick="goAdmin(this,'admin-users')">Users <span class="count">2,841</span></div>
+      <div class="admin-nav-item active" onclick="goAdmin(this,'admin-verification')">Verification <span class="count alert">12</span></div>
+      <div class="admin-nav-item" onclick="goAdmin(this,'admin-moderation')">Moderation <span class="count alert">3</span></div>
+      <div class="admin-nav-item" onclick="goAdmin(this,'admin-finance')">Finance</div>
+      <div class="admin-nav-item" onclick="goAdmin(this,'admin-audit')">Audit log</div>
+    </div>
+    <div class="admin-main">
+      <h1>Verification queue · 12 pending</h1>
+      <div class="verif-grid">
+        <div class="verif-card">
+          <div class="verif-images">
+            <div>🪪</div>
+            <div><img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=300&h=300&q=80"></div>
+          </div>
+          <h4>Mariia L. · age 24</h4>
+          <div class="meta">Submitted 2h ago · Onfido score 0.94</div>
+          <div style="display:flex;gap:8px"><button class="btn btn-primary btn-sm">Approve</button><button class="btn btn-ghost btn-sm">Reject</button></div>
+        </div>
+        <div class="verif-card">
+          <div class="verif-images">
+            <div>🪪</div>
+            <div><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&h=300&q=80"></div>
+          </div>
+          <h4>Sofiia R. · age 31</h4>
+          <div class="meta">Submitted 4h ago · Onfido score 0.88</div>
+          <div style="display:flex;gap:8px"><button class="btn btn-primary btn-sm">Approve</button><button class="btn btn-ghost btn-sm">Reject</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN-MODERATION -->
+<div id="admin-moderation" class="screen">
+  <div class="admin-topbar">
+    <div class="admin-topbar-inner"><div class="wordmark">Connect</div><span class="role-tag">Admin</span><div class="right">admin@connect.dating</div></div>
+  </div>
+  <div class="admin-layout">
+    <div class="admin-side">
+      <div class="admin-nav-item" onclick="goAdmin(this,'admin')">Dashboard</div>
+      <div class="admin-nav-item" onclick="goAdmin(this,'admin-users')">Users <span class="count">2,841</span></div>
+      <div class="admin-nav-item" onclick="goAdmin(this,'admin-verification')">Verification <span class="count alert">12</span></div>
+      <div class="admin-nav-item active" onclick="goAdmin(this,'admin-moderation')">Moderation <span class="count alert">3</span></div>
+      <div class="admin-nav-item" onclick="goAdmin(this,'admin-finance')">Finance</div>
+      <div class="admin-nav-item" onclick="goAdmin(this,'admin-audit')">Audit log</div>
+    </div>
+    <div class="admin-main">
+      <h1>Moderation queue · 3 alerts</h1>
+      <div class="admin-table">
+        <div class="admin-row head" style="grid-template-columns:1fr 1fr 1fr 1fr 1fr 1.2fr"><div>Time</div><div>Type</div><div>User</div><div>Score</div><div>Action taken</div><div>Decision</div></div>
+        <div class="admin-row" style="grid-template-columns:1fr 1fr 1fr 1fr 1fr 1.2fr">
+          <div>10:18</div><div>NSFW (Hive)</div><div>caller_8821</div><div><strong style="color:var(--red)">0.91</strong></div><div>Auto-cut · evidence saved</div>
+          <div><button class="row-action">Clip</button><button class="row-action">Strike</button><button class="row-action danger">Ban</button></div>
+        </div>
+        <div class="admin-row" style="grid-template-columns:1fr 1fr 1fr 1fr 1fr 1.2fr">
+          <div>09:42</div><div>User report</div><div>spammer42</div><div>—</div><div>3rd strike · queued</div>
+          <div><button class="row-action">Report</button><button class="row-action danger">Ban</button></div>
+        </div>
+        <div class="admin-row" style="grid-template-columns:1fr 1fr 1fr 1fr 1fr 1.2fr">
+          <div>09:01</div><div>NSFW (Hive)</div><div>model_1183</div><div>0.87</div><div>Auto-cut · awaiting review</div>
+          <div><button class="row-action">Approve</button><button class="row-action">Strike</button></div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-top:12px">Hive AI auto-cut threshold: 0.85 · Strike state: 1st warn → 2nd suspend 24h → 3rd permanent ban</div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN-FINANCE -->
+<div id="admin-finance" class="screen">
+  <div class="admin-topbar">
+    <div class="admin-topbar-inner"><div class="wordmark">Connect</div><span class="role-tag">Admin · Finance</span><div class="right">finance@connect.dating</div></div>
+  </div>
+  <div class="admin-layout">
+    <div class="admin-side">
+      <div class="admin-nav-item" onclick="goAdmin(this,'admin')">Dashboard</div>
+      <div class="admin-nav-item" onclick="goAdmin(this,'admin-users')">Users <span class="count">2,841</span></div>
+      <div class="admin-nav-item" onclick="goAdmin(this,'admin-verification')">Verification <span class="count alert">12</span></div>
+      <div class="admin-nav-item" onclick="goAdmin(this,'admin-moderation')">Moderation <span class="count alert">3</span></div>
+      <div class="admin-nav-item active" onclick="goAdmin(this,'admin-finance')">Finance</div>
+      <div class="admin-nav-item" onclick="goAdmin(this,'admin-audit')">Audit log</div>
+    </div>
+    <div class="admin-main">
+      <h1>Finance</h1>
+      <div class="admin-stats">
+        <div class="admin-stat"><div class="num">€18,420</div><div class="lbl">Revenue · today</div></div>
+        <div class="admin-stat"><div class="num">€124,800</div><div class="lbl">Revenue · MTD</div></div>
+        <div class="admin-stat"><div class="num">€48,200</div><div class="lbl">Payouts · MTD</div></div>
+        <div class="admin-stat"><div class="num">€340</div><div class="lbl">Refunds · MTD</div></div>
+      </div>
+      <div class="section-title">Coin sales (last 7 days)</div>
+      <div class="admin-table">
+        <div class="admin-row head"><div>Date</div><div>Bundles</div><div>Coins issued</div><div>Revenue</div><div>Stripe fees</div><div>Net</div></div>
+        <div class="admin-row"><div>May 5</div><div>184</div><div>112,400</div><div>€18,420</div><div>€552</div><div>€17,868</div></div>
+        <div class="admin-row"><div>May 4</div><div>201</div><div>118,800</div><div>€19,640</div><div>€588</div><div>€19,052</div></div>
+        <div class="admin-row"><div>May 3</div><div>168</div><div>98,400</div><div>€16,200</div><div>€485</div><div>€15,715</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN-AUDIT -->
+<div id="admin-audit" class="screen">
+  <div class="admin-topbar">
+    <div class="admin-topbar-inner"><div class="wordmark">Connect</div><span class="role-tag">Admin</span><div class="right">admin@connect.dating</div></div>
+  </div>
+  <div class="admin-layout">
+    <div class="admin-side">
+      <div class="admin-nav-item" onclick="goAdmin(this,'admin')">Dashboard</div>
+      <div class="admin-nav-item" onclick="goAdmin(this,'admin-users')">Users <span class="count">2,841</span></div>
+      <div class="admin-nav-item" onclick="goAdmin(this,'admin-verification')">Verification <span class="count alert">12</span></div>
+      <div class="admin-nav-item" onclick="goAdmin(this,'admin-moderation')">Moderation <span class="count alert">3</span></div>
+      <div class="admin-nav-item" onclick="goAdmin(this,'admin-finance')">Finance</div>
+      <div class="admin-nav-item active" onclick="goAdmin(this,'admin-audit')">Audit log</div>
+    </div>
+    <div class="admin-main">
+      <h1>Audit log · immutable</h1>
+      <div style="margin-bottom:14px"><input placeholder="Filter by user, action, date…" style="width:100%;max-width:340px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;font-family:inherit"></div>
+      <div class="audit-log">
+        <div class="audit-row"><div class="when">2026-05-05 10:42</div><div><span class="who">moderator@rebel</span> approved verification for <strong>Anastasiia K.</strong></div><div>IP 31.42.×.×</div></div>
+        <div class="audit-row"><div class="when">2026-05-05 10:18</div><div><span class="who">system</span> auto-cut call <code>cr_8x42</code> · NSFW 0.91</div><div>Hive · evidence saved</div></div>
+        <div class="audit-row"><div class="when">2026-05-05 09:55</div><div><span class="who">finance@rebel</span> released payout <strong>€420</strong> to model #1183</div><div>Stripe · tx_92a4</div></div>
+        <div class="audit-row"><div class="when">2026-05-05 09:12</div><div><span class="who">admin@rebel</span> banned user <strong>spammer42</strong> (3 strikes)</div><div>IP 31.42.×.×</div></div>
+        <div class="audit-row"><div class="when">2026-05-04 23:38</div><div><span class="who">system</span> GDPR data export delivered to <strong>user_4291</strong></div><div>R2 · 12.4 MB</div></div>
+        <div class="audit-row"><div class="when">2026-05-04 22:11</div><div><span class="who">system</span> account deleted: <strong>user_3812</strong> (GDPR right to erasure)</div><div>30-day grace expired</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ---- Bulletproof show() — toggles a single screen ----
+var matchSearchTimer = null;
+function show(id){
+  // Cancel any pending random-match auto-advance when leaving match-search
+  if (matchSearchTimer){ clearTimeout(matchSearchTimer); matchSearchTimer = null; }
+
+  var screens = document.querySelectorAll('.screen');
+  for (var i=0; i<screens.length; i++){
+    screens[i].classList.remove('active');
+    screens[i].style.display = 'none';
+  }
+  var el = document.getElementById(id);
+  if (!el){ console.error('show(): screen not found:', id); return; }
+  el.classList.add('active');
+  el.style.display = 'block';
+  window.scrollTo(0, 0);
+
+  // Random-match flow: after a short "finding…" delay, auto-pair with a partner
+  if (id === 'match-search'){
+    var names = (typeof partners === 'object') ? Object.keys(partners) : ['Anastasiia'];
+    var pick = names[Math.floor(Math.random() * names.length)];
+    matchSearchTimer = setTimeout(function(){ startMatch(pick); }, 2400);
+  }
+}
+
+// ---- Persona switcher: jump to that persona's first screen ----
+function switchPersona(p){
+  var btns = document.querySelectorAll('.persona-switcher button');
+  for (var i=0; i<btns.length; i++) btns[i].classList.remove('active');
+  var active = document.querySelector('.persona-switcher button[data-persona="'+p+'"]');
+  if (active) active.classList.add('active');
+  if (p === 'user') show('landing');
+  else if (p === 'model') show('model-signup');
+  else if (p === 'admin') show('admin-login');
+}
+
+// ---- Match flow: pick partner img/name then show match-call ----
+var partners = {
+  'Anastasiia': 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&h=600&q=80',
+  'Mariia': 'https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=600&h=600&q=80',
+  'Sofiia': 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&h=600&q=80',
+  'Kateryna': 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=600&h=600&q=80'
+};
+function startMatch(name){
+  var img = document.getElementById('match-partner-img');
+  var nm  = document.getElementById('match-partner-name');
+  var ended = document.getElementById('ended-name');
+  if (img && partners[name]) img.src = partners[name];
+  if (nm) nm.textContent = name;
+  if (ended) ended.textContent = name;
+  show('match-call');
+}
+
+// ---- Coomeet-style handlers ----
+function toggleMask(){
+  var md = document.getElementById('mask-drawer');
+  var chat = document.getElementById('match-chat');
+  var open = md.classList.toggle('open');
+  chat.style.display = open ? 'none' : '';
+}
+function setMask(el, kind){
+  var items = el.parentNode.querySelectorAll('.mask-item');
+  for (var i=0; i<items.length; i++) items[i].classList.remove('active');
+  el.classList.add('active');
+  // Apply visual filter to partner-video as a demo
+  var v = document.getElementById('match-partner-img');
+  if (!v) return;
+  if (kind==='blur') v.style.filter = 'blur(8px)';
+  else if (kind==='glow') v.style.filter = 'brightness(1.15) saturate(1.4)';
+  else if (kind==='cat') v.style.filter = 'sepia(0.4) hue-rotate(-20deg)';
+  else v.style.filter = '';
+}
+function selectRating(el){
+  var emojis = el.parentNode.querySelectorAll('.rate-emoji');
+  for (var i=0; i<emojis.length; i++) emojis[i].classList.remove('selected');
+  el.classList.add('selected');
+}
+function goTab(el, target){
+  var items = el.parentNode.querySelectorAll('.tab-item');
+  for (var i=0; i<items.length; i++) items[i].classList.remove('active');
+  el.classList.add('active');
+  show(target);
+}
+function toggleReportMenu(){
+  // simple alert-style menu for prototype
+  alert('Block / Report user (chat-thread shows full controls)');
+}
+
+// ---- Gender filter pill toggle (no :has() — class-based) ----
+function setFilter(label){
+  var labels = label.parentNode.querySelectorAll('label');
+  for (var i=0; i<labels.length; i++) labels[i].classList.remove('checked');
+  label.classList.add('checked');
+}
+
+// ---- Model online toggle ----
+function toggleOnline(el){
+  var sw = el.querySelector('.toggle-switch');
+  var lbl = el.querySelector('.toggle-label');
+  if (sw.classList.contains('on')){ sw.classList.remove('on'); if (lbl) lbl.textContent = 'Offline'; }
+  else { sw.classList.add('on'); if (lbl) lbl.textContent = 'Online'; }
+}
+
+// ---- Admin sidebar nav ----
+function goAdmin(el, target){
+  var items = el.parentNode.querySelectorAll('.admin-nav-item');
+  for (var i=0; i<items.length; i++) items[i].classList.remove('active');
+  el.classList.add('active');
+  show(target);
+}
+
+// ---- Initial state: ensure landing is visible; URL hash optionally jumps elsewhere ----
+function bootstrap(){
+  var initial = (location.hash || '').replace('#','') || 'landing';
+  // If hash targets an admin/model screen, also flip persona switcher button
+  var modelScreens = ['model-signup','model-onboarding','model-pending','model-dash','model-call','model-chat-list','model-chat-thread','model-payouts'];
+  var adminScreens = ['admin-login','admin','admin-users','admin-verification','admin-moderation','admin-finance','admin-audit'];
+  var btns = document.querySelectorAll('.persona-switcher button');
+  for (var i=0; i<btns.length; i++) btns[i].classList.remove('active');
+  var p = 'user';
+  if (modelScreens.indexOf(initial) >= 0) p = 'model';
+  else if (adminScreens.indexOf(initial) >= 0) p = 'admin';
+  var b = document.querySelector('.persona-switcher button[data-persona="'+p+'"]');
+  if (b) b.classList.add('active');
+  show(initial);
+}
+document.addEventListener('DOMContentLoaded', bootstrap);
+if (document.readyState !== 'loading'){ bootstrap(); }
+</script>
+</body>
+</html>
